@@ -1,0 +1,236 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belleflor — Цветочная мастерская</title>
+  <meta name="description" content="Belleflor — авторские букеты и нежные композиции из свежих цветов с доставкой." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+
+  <!-- Прелоадер -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__flower"></div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo">
+        <span class="logo__mark"></span>
+        <span class="logo__text">Belleflor</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#hero" class="nav__link">Главная</a>
+        <a href="#about" class="nav__link">О нас</a>
+        <a href="#steps" class="nav__link">Как заказать</a>
+        <a href="#contact" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="#contact" class="btn btn--primary btn--sm header__cta">Заказать</a>
+        <button class="burger" id="burger" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero (Первый экран) -->
+  <section class="hero" id="hero">
+    <div class="container hero__inner">
+      <div class="hero__content reveal">
+        <span class="hero__badge">Свежие цветы каждый день</span>
+        
+        <!-- Вывод заголовка и текста из базы данных Django -->
+        <h1 class="hero__title">
+          {% if main_screen.title %}
+            {{ main_screen.title|safe }}
+          {% else %}
+            Нежность,<br />собранная<br /><em>в букеты</em>
+          {% endif %}
+        </h1>
+        <p class="hero__text">
+          {% if main_screen.description %}
+            {{ main_screen.description }}
+          {% else %}
+            Авторские композиции из свежих цветов ручной работы. Дарим красоту и тёплые эмоции в каждом букете.
+          {% endif %}
+        </p>
+
+        <div class="hero__btns">
+          <a href="#contact" class="btn btn--primary">Заказать букет</a>
+          <a href="#about" class="btn btn--ghost">О мастерской</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat"><b>7</b><span>лет с вами</span></div>
+          <div class="stat"><b>12k+</b><span>букетов</span></div>
+          <div class="stat"><b>2ч</b><span>доставка</span></div>
+        </div>
+      </div>
+
+      <!-- Блок с динамической круглой картинкой букета -->
+      <div class="hero__image reveal">
+        <div class="hero__circle"></div>
+        <figure class="photo-field hero__photo" data-label="Главное фото">
+          {% if main_screen and main_screen.image %}
+            <img src="{{ main_screen.image.url }}" alt="Букет Belleflor" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
+          {% else %}
+            <img src="{% static 'images/hero.jpg' %}" alt="Букет Belleflor" onerror="this.classList.add('is-empty')" />
+          {% endif %}
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="about__media reveal">
+  <figure class="photo-field about__photo about__photo--1" data-label="Фото 1">
+    {% if about_us.image_1 %}
+      <img src="{{ about_us.image_1.url }}" alt="Мастерская Belleflor" style="width: 100%; height: 100%; object-fit: cover;" />
+    {% else %}
+      <img src="{% static 'images/about-1.jpg' %}" alt="Мастерская Belleflor" onerror="this.classList.add('is-empty')" />
+    {% endif %}
+  </figure>
+  
+  <figure class="photo-field about__photo about__photo--2" data-label="Фото 2">
+    {% if about_us.image_2 %}
+      <img src="{{ about_us.image_2.url }}" alt="Сборка букета" style="width: 100%; height: 100%; object-fit: cover;" />
+    {% else %}
+      <img src="{% static 'images/about-2.jpg' %}" alt="Сборка букета" onerror="this.classList.add('is-empty')" />
+    {% endif %}
+  </figure>
+  
+  <div class="about__note">
+    <span>с любовью</span>
+    <b>ручная сборка</b>
+  </div>
+</div>
+      <div class="about__content reveal">
+        <span class="section__tag">О мастерской</span>
+        <h2 class="section__title">
+          {% if about_us.title %}
+            {{ about_us.title }}
+          {% else %}
+            Мы создаём цветочные истории
+          {% endif %}
+        </h2>
+        <p class="about__text">
+          {% if about_us.text %}
+            {{ about_us.text }}
+          {% else %}
+            Belleflor — это маленькая мастерская, где каждый букет собирается вручную с вниманием к деталям. Мы выбираем только самые свежие цветы и сочетаем их в нежные, гармоничные композиции.
+          {% endif %}
+        </p>
+        <ul class="about__list">
+          <li>Свежие цветы с ежедневной поставкой</li>
+          <li>Индивидуальное оформление каждого букета</li>
+          <li>Бережная доставка за 2 часа по городу</li>
+          <li>Открытка с тёплыми словами в подарок</li>
+        </ul>
+        <a href="#contact" class="btn btn--primary">Связаться с нами</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как заказать -->
+  <section class="steps" id="steps">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">Просто</span>
+        <h2 class="section__title">Как сделать заказ</h2>
+      </div>
+      <div class="steps__grid">
+        {% if steps %}
+          {% for step in steps %}
+            <div class="step reveal">
+              <span class="step__num">0{{ forloop.counter }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Выберите букет</h3>
+            <p>Найдите композицию по душе в нашем каталоге.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Позвоните нам</h3>
+            <p>Свяжитесь по телефону или оставьте заявку.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Мы соберём</h3>
+            <p>Флорист бережно соберёт свежий букет вручную.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Доставим</h3>
+            <p>Привезём радость к вашей двери за 2 часа.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты / заказ -->
+  <section class="contact" id="contact">
+    <div class="container contact__inner">
+      <div class="contact__info reveal">
+        <span class="section__tag">Контакты</span>
+        <h2 class="section__title">Свяжитесь с нами</h2>
+        <p class="contact__text">Оставьте заявку, и мы поможем подобрать идеальный букет для любого повода.</p>
+        <ul class="contact__list">
+          <li><b>Адрес</b> {% if contacts.address %}{{ contacts.address }}{% else %}г. Бишкек, ул. Цветочная, 12{% endif %}</li>
+          <li><b>Телефон</b> {% if contacts.phone %}{{ contacts.phone }}{% else %}+996 700 123 456{% endif %}</li>
+          <li><b>Почта</b> {% if contacts.email %}{{ contacts.email }}{% else %}hello@belleflor.kg{% endif %}</li>
+          <li><b>Часы</b> Ежедневно 8:00 – 21:00</li>
+        </ul>
+      </div>
+      <form class="form reveal" id="form">
+        <div class="form__row">
+          <input type="text" name="name" placeholder="Ваше имя" required />
+        </div>
+        <div class="form__row">
+          <input type="tel" name="phone" placeholder="Телефон" required />
+        </div>
+        <div class="form__row">
+          <textarea name="message" rows="4" placeholder="Пожелания к букету"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+        <p class="form__note" id="formNote"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#hero" class="logo logo--light">
+        <span class="logo__mark"></span>
+        <span class="logo__text">Belleflor</span>
+      </a>
+      <p class="footer__text">Цветочная мастерская нежных эмоций</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">in</a>
+        <a href="#" aria-label="Telegram">tg</a>
+        <a href="#" aria-label="WhatsApp">wa</a>
+      </div>
+    </div>
+    <div class="footer__bottom">© 2026 Belleflor. Сделано с любовью</div>
+  </footer>
+
+  <!-- Уведомление -->
+  <div class="toast" id="toast"></div>
+
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
